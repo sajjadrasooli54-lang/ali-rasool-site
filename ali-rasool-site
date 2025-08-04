@@ -1,0 +1,85 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Mail, Linkedin, Instagram } from "lucide-react";
+import Image from "next/image";
+
+export default function AliRasoolWebsite() {
+  const [tab, setTab] = useState("home");
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-4 font-sans">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-4xl font-bold text-center mb-2">Ali Rasool</h1>
+
+        <div className="flex justify-center mb-6">
+          <Image
+            src="/ali-photo.jpg"
+            alt="Ali Rasool"
+            width={120}
+            height={120}
+            className="rounded-full shadow-md"
+          />
+        </div>
+
+        <div className="flex justify-center gap-4 mb-8">
+          <Button onClick={() => setTab("home")}>Home</Button>
+          <Button onClick={() => setTab("skills")}>Skills & Experience</Button>
+          <Button onClick={() => setTab("study")}>Study Life</Button>
+        </div>
+
+        {tab === "home" && (
+          <Card className="mb-4">
+            <CardContent className="p-6">
+              <h2 className="text-2xl font-semibold mb-2">Welcome</h2>
+              <p>
+                Hi! I'm <strong>Ali Rasool</strong>, an 18-year-old university student passionate about learning, growing, and building a meaningful career. I live just 9 minutes away from the workplace I'm applying to, which means I'm always ready and reliable. This website is a quick look at who I am, what I can do, and where I’m going.
+              </p>
+              <div className="mt-4 flex gap-4 items-center">
+                <a href="mailto:ali@example.com" className="flex items-center gap-2 text-blue-600">
+                  <Mail size={18} /> ali@example.com
+                </a>
+                <a href="https://linkedin.com/in/ali-rasool" target="_blank" className="flex items-center gap-2 text-blue-600">
+                  <Linkedin size={18} /> LinkedIn
+                </a>
+                <a href="https://instagram.com/ali.rasool" target="_blank" className="flex items-center gap-2 text-pink-600">
+                  <Instagram size={18} /> Instagram
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {tab === "skills" && (
+          <Card className="mb-4 animate-fade-in">
+            <CardContent className="p-6">
+              <h2 className="text-2xl font-semibold mb-2">Skills & Experience</h2>
+              <ul className="list-disc pl-6 space-y-1">
+                <li>Strong communication and teamwork abilities</li>
+                <li>Reliable and punctual with a solid work ethic</li>
+                <li>Quick learner with basic tech and computer skills</li>
+                <li>Previous part-time job or volunteer experience (if any)</li>
+              </ul>
+            </CardContent>
+          </Card>
+        )}
+
+        {tab === "study" && (
+          <Card className="mb-4 animate-fade-in">
+            <CardContent className="p-6">
+              <h2 className="text-2xl font-semibold mb-2">Study Life</h2>
+              <p>
+                I’m currently pursuing my degree at university. My studies have taught me time management, critical thinking, and how to handle responsibilities independently. I've also participated in group projects and presentations, improving my confidence and teamwork skills.
+              </p>
+              <ul className="list-disc pl-6 mt-2 space-y-1">
+                <li>Consistent academic performance</li>
+                <li>Completed courses in [Insert Subjects]</li>
+                <li>Active in university clubs or group projects</li>
+              </ul>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}
